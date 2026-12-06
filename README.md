@@ -2,15 +2,15 @@
 
 **Version 3.0 — Windows GUI**
 
-A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **user-selected audio tracks and chapters from an MKV**, without re-encoding the MP4 video. Designed especially for Dolby Vision 3D (MV-HEVC / Profile 20) sources, but the file picker also accepts other MP4 movies.
+A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **user-selected audio tracks and chapters from an MKV**, without re-encoding the MP4 video. Designed especially for Dolby Vision 3D (MV-HEVC / Profile 20) sources, but the file picker also accepts any MP4 movie.
 
-> **Test release:** The scripts have been reviewed and packaged, but an end-to-end Windows remux has **not** been independently verified. Keep source files and test the output on your actual player before relying on it. The destination MP4 uses TrueHD-in-MP4 when selected, which is nonstandard and player support varies.
+> **v3.0 release:** The scripts have been reviewed and packaged, and tested and working in my set-up, but has **not** yet been independently verified. Keep source files and test the output on your actual player before relying on it.
 
 ## Features
 
 - GUI file picker for original MP4 and source MKV
 - GUI file picker for `ffmpeg.exe`, `MP4Box.exe` and `mkvmerge.exe`; FFprobe is required alongside FFmpeg
-- Select **any number of MKV audio tracks** to import (TrueHD/Atmos preselected when detected, but optional)
+- Select **any number of MKV audio tracks** to import (TrueHD/ATMOS preselected when detected, but optional)
 - Select which **original MP4 audio and subtitle tracks** to retain; no forced-subtitle auto-retention
 - Import chapters from the MKV and label new chapters sequentially
 - Detect 23.976 / 24.000 video frame-rate differences and use MKVToolNix to stretch selected MKV audio **container timestamps** and chapters to MP4 timing
@@ -19,7 +19,7 @@ A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **u
 - Background analysis/remux processes, activity log, cancellation, elapsed time and approximate ETA
 - Working files are automatically removed following a successful remux and retained if processing fails/cancels
 
-**Timing caveat:** MKVToolNix timestamp stretching does not alter the encoded TrueHD audio sample rate or guarantee that the player will change playback speed. Audio alignment and lip-sync need playback testing, especially when the MP4 and MKV come from different cuts or mixes.
+**Timing caveat:** MKVToolNix timestamp stretching does not alter the encoded TrueHD/ATMOS audio sample rate or guarantee that the player will change playback speed. Audio alignment and lip-sync need playback testing, especially when the MP4 and MKV come from different cuts or mixes.
 
 ## Requirements
 
