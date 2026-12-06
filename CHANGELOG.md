@@ -1,0 +1,14 @@
+# Changelog
+
+## v3.0 — Windows GUI with multi-MKV audio selection
+
+- Added GUI checklist to choose multiple MKV audio tracks; TrueHD/Atmos defaults to selected if present.
+- Applies the same MKV timestamp stretch and confidently detected synchronization offset to each selected MKV audio track.
+- Preserves selectable original MP4 audio/subtitle tracks and embedded MKV chapters.
+- GUI includes dependency browsing, activity log, cancel, elapsed time, estimated time remaining, and custom app artwork.
+- Renamed the preceding multi-audio candidate to v3.0 across launchers, GUI, engine, and instructions.
+- **No new media-processing algorithm was introduced in this repackaging.**
+
+## v2.0 — CLI
+
+- Initial public Windows command-line remuxing workflow.

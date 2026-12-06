@@ -1,52 +1,57 @@
-LOSSLESS MP4 REMUXER 2.0 - WINDOWS SETUP
-==========================================
+LOSSLESS MP4 REMUXER 3.0 - WINDOWS GUI
+==================================
 
-REQUIRED APPS (install before launching; locations can vary):
-  FFmpeg (including FFprobe): https://www.gyan.dev/ffmpeg/builds/
-    Suggested extraction: C:\ffmpeg\bin\ffmpeg.exe and ffprobe.exe
-  GPAC / MP4Box: https://github.com/gpac/gpac/releases
-    Suggested installation: C:\Program Files\GPAC\MP4Box.exe
-  MKVToolNix: https://mkvtoolnix.download/downloads.html#windows
-    Suggested installation: C:\Program Files\MKVToolNix\mkvmerge.exe
+Start: Double-click "Lossless MP4 Remuxer 3.0.vbs" (no terminal window).
+Alternative: double-click the .bat launcher. Do not run as administrator unless necessary.
 
-Extract BOTH files from this ZIP into any writable folder, e.g.
-  C:\Tools\LosslessMP4Remuxer\
-Double-click Lossless MP4 Remuxer 2.0.bat.
+REQUIREMENTS (provide executable paths in the GUI):
+* FFmpeg + FFprobe: https://www.gyan.dev/ffmpeg/builds/
+* GPAC / MP4Box: https://github.com/gpac/gpac/releases
+* MKVToolNix: https://mkvtoolnix.download/downloads.html#windows
+* Windows 10/11 with Windows PowerShell 5.1 and .NET Framework / Windows Forms.
 
-The script attempts to locate tools via PATH, standard locations, user
-installation folders, and installed-application registry paths. It tests that
-the found program launches. If a dependency is missing, it displays its
-name and download URL, then the message:
-  Please download and install the missing apps, then re-try Lossless MP4 Remuxer
-It exits without prompting for media files.
+Choose an MP4 and an MKV containing video, audio and chapters.
+Analyze sources, choose the original MP4 audio/subtitle tracks to retain,
+then choose any number of MKV audio tracks to import. TrueHD is preselected
+when available, but can be deselected. Review the plan and start remuxing.
 
-HOW IT WORKS
-  1. Pick original MP4 (original is never edited or overwritten).
-  2. Pick MKV containing both TrueHD Atmos audio and chapters.
-  3. Check source frame rates. If they match, no timing adjustment is made.
-     For 23.976 MKV + 24.000 MP4, stretch MKV audio/chapter packet timestamps
-     by 1000/1001. For 24.000 MKV + 23.976 MP4, stretch by 1001/1000.
-     Original MP4 video frame rate remains unchanged.
-  4. Review the complete plan. Confirm ONLY ONCE with Y to begin.
-  5. When needed, MKVToolNix makes a temporary MKV with adjusted timestamp
-     information. TrueHD is copied directly from that MKV to temporary MP4;
-     MP4Box then imports it alongside the original video's working copy.
-  6. Remove original lossy audio, keep identifiable English forced subtitles,
-     replace chapters from the selected MKV, verify output tracks & chapters.
-  7. Save the output next to the original MP4 and remove temporary work files
-     after success. On failure, keep temporary files for inspection.
+The MP4 video and 3D metadata tracks are stream-copied, not encoded.
+An MKV with a different frame rate may receive MKVToolNix timestamp
+stretching on ALL SELECTED MKV audio tracks and chapter timing. This DOES NOT change encoded TrueHD
+sample timing; hardware/player audio synchronization must be verified.
+Atmos audio in MP4 is nonstandard and compatibility cannot be guaranteed.
 
-There is no additional audio-delay question or processing.
-No separate chapters XML file is required.
+Auto-sync is a sampled decoded waveform comparison against original MP4
+audio. It may be inconclusive with different mixes or alternate movie cuts.
+The remux is NOT a substitute for manual sync verification.
 
-Output (remuxed) MP4 should play fine in Zidoo, Dune, and Amlogic-based
-media players, and on mini-PC hardware running LibreELEC.
+KEEPING TRACKS
+The original MP4 audio and subtitle checklists are opt-in.
+Nothing, including forced subtitles, is retained automatically.
+Selected MKV audio tracks are independently chosen. An estimated offset is
+applied identically to each selected MKV track after frame-rate stretching.
+The sync check uses one primary selected MKV track, preferably TrueHD.
+Supported stream-copy audio codecs are TrueHD, AC-3, E-AC-3, AAC, MP3, DTS
+and ALAC. Unsupported tracks are rejected before modifying the working MP4;
+there is no fallback transcoding. MP4Box/player codec compatibility varies.
 
-IMPORTANT
-  Timestamp stretching changes container packet timing, not encoded audio
-  sample data or Dolby Atmos metadata. Playback rate and sync behavior may
-  depend on the player. FFmpeg and MP4Box do not officially guarantee TrueHD
-  support in MP4 for every player. Keep your original files and test lip sync
-  at the beginning, middle and end as well as Dolby Vision, 3D, and Atmos.
-  Some MP4Box operations rewrite large files and may require ample disk space.
-  This script has not been tested end-to-end on your own hardware and files.
+FILES AND SAFETY
+The source files are never deliberately overwritten. The new MP4 is put
+beside the original and ends in .Lossless.Remuxed.mp4. Working folders
+.lossless_mp4_work_* are beside the input MP4. They're deleted after a
+successful remux and retained for troubleshooting after failure/cancel.
+Sync reports may also be saved beside the input movie.
+The GUI activity log has Copy log and Open log controls.
+
+ICON
+The app-icon.png and app-icon.ico assets are bundled with the launcher.
+Replace the PNG if you wish to customize the in-window artwork.
+
+RELEASE QUALITY
+Static review and ZIP checks can be performed without Windows; actual
+Windows Forms launch, 3D/Dolby Vision preservation, TrueHD bitstream
+playback, timing stretch, track selection and sync verification must be
+validated against representative input files before public release.
+
+BRANDING (v3.0)
+The approved logo appears in the Windows title bar and to the right of the source selection controls. Keep app-icon.png and app-icon.ico alongside the scripts.
