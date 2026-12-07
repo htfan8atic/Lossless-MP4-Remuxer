@@ -4,20 +4,19 @@
 
 A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **user-selected audio tracks and chapters from an MKV**, without re-encoding the MP4 video. Designed especially for Dolby Vision 3D (MV-HEVC / Profile 20) sources, but the file picker also accepts other MP4 movies.
 
-> **Test release:** The scripts have been reviewed and packaged, but an end-to-end Windows remux has **not** been independently verified. Keep source files and test the output on your actual player before relying on it. The destination MP4 uses TrueHD-in-MP4 when selected, which is nonstandard and player support varies.
+> **Note:** The scripts have been reviewed and packaged, but an independent end-to-end Windows remux has not been verified. Keep source files and test the output on your actual player before relying on it.
 
 ## Features
 
 - GUI file picker for original MP4 and source MKV
 - GUI file picker for `ffmpeg.exe`, `MP4Box.exe` and `mkvmerge.exe`; FFprobe is required alongside FFmpeg
-- Select **any number of MKV audio tracks** to import (TrueHD/Atmos preselected when detected, but optional)
+- Select **any number of MKV audio tracks** to import (TrueHD/ATMOS preselected when detected, but optional)
 - Select which **original MP4 audio and subtitle tracks** to retain; no forced-subtitle auto-retention
 - Import chapters from the MKV and label new chapters sequentially
-- Recognize 47.952 FPS MP4 + 23.976 FPS MKV as a 2× relationship; skip timestamp stretching and perform automatic audio offset analysis
+- Recognize 47.952 FPS (48fps HFR) MP4 + 23.976 FPS MKV as a 2× relationship; skip timestamp stretching and perform automatic audio offset analysis
 - Detect 23.976 / 24.000 video frame-rate differences and use MKVToolNix to stretch selected MKV audio **container timestamps** and chapters to MP4 timing
 - Optional waveform-based audio offset analysis; a confidently detected offset is applied to all selected MKV audio tracks
 - No video or selected-audio re-encoding; unsupported codecs are rejected rather than transcoded
-- Dark charcoal Start remux button, bold Cancel operation, About window with app icon and By ht2tweak credit
 - Background analysis/remux processes, activity log, cancellation, elapsed time and approximate ETA
 - Working files are automatically removed following a successful remux and retained if processing fails/cancels
 
