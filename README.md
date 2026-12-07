@@ -22,6 +22,10 @@ A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **u
 
 **Timing caveat:** MKVToolNix timestamp stretching does not alter the encoded TrueHD audio sample rate or guarantee that the player will change playback speed. Audio alignment and lip-sync need playback testing, especially when the MP4 and MKV come from different cuts or mixes.
 
+## Screenshot
+
+![Lossless MP4 Remuxer 3.1 GUI](app-screenshot-v3.1.png)
+
 ## Requirements
 
 - Windows 10 or Windows 11, Windows PowerShell 5.1, .NET Windows Forms
