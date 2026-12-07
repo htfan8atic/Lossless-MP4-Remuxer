@@ -1,0 +1,10 @@
+LOSSLESS MP4 REMUXER v3.2 — 48.000 FPS support
+
+Changes since v3.1:
+- Recognizes 48/1 MP4 alongside 24000/1001 MKV, equivalent to 24.000 vs 23.976, and offers the existing 1000/1001 timestamp transformation.
+- Recognizes 48/1 MP4 alongside 24/1 MKV as an exact doubled frame-rate relationship (no stretch).
+- Preserves the 48000/1001 MP4 + 24000/1001 MKV no-stretch handling.
+- Source analysis, engine, and GUI review use matching 48 FPS rules.
+- Application branding, About dialog, and launcher filenames updated to 3.2.
+
+IMPORTANT: 1000/1001 packet timestamp adjustment is NOT the same as retiming the TrueHD encoded audio bitstream. It may not provide accurate synchronized TrueHD/Atmos playback over the full film. Check durations and sync at beginning, middle and end. If actual drift is found, do not assume a uniform delay can correct it. This build is not independently tested on Windows or against a real 48 FPS MV-HEVC file.

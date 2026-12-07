@@ -65,6 +65,7 @@ function Get-Rate($stream) {
       if ([Math]::Abs($rate-24.0) -lt 0.0001) { return '24.000' }
       if ([Math]::Abs($rate-(24000.0/1001.0)) -lt 0.0001) { return '23.976' }
       if ([Math]::Abs($rate-(48000.0/1001.0)) -lt 0.0001) { return '47.952' }
+      if ([Math]::Abs($rate-48.0) -lt 0.0001) { return '48.000' }
     }
   }
   return 'Unknown'
@@ -94,8 +95,8 @@ try {
   if ($mp4Rate -eq 'Unknown' -or $mkvRate -eq 'Unknown') {
     throw "Unsupported or unreadable video rates: MP4 avg=$($mp4Video[0].avg_frame_rate), nominal=$($mp4Video[0].r_frame_rate); MKV avg=$($mkvVideo[0].avg_frame_rate), nominal=$($mkvVideo[0].r_frame_rate)."
   }
-  # 47.952/23.976 is a valid doubled-frame-rate relation; never speed up the soundtrack 2x.
-  $allowedRatePair=($mp4Rate -eq $mkvRate) -or ($mp4Rate -eq '24.000' -and $mkvRate -eq '23.976') -or ($mp4Rate -eq '23.976' -and $mkvRate -eq '24.000') -or ($mp4Rate -eq '47.952' -and $mkvRate -eq '23.976')
+  # 47.952/23.976 is exact 2x (no stretch); 48/23.976 maps to 24/23.976 (0.1% stretch).
+  $allowedRatePair=($mp4Rate -eq $mkvRate) -or ($mp4Rate -eq '24.000' -and $mkvRate -eq '23.976') -or ($mp4Rate -eq '23.976' -and $mkvRate -eq '24.000') -or ($mp4Rate -eq '47.952' -and $mkvRate -eq '23.976') -or ($mp4Rate -eq '48.000' -and $mkvRate -eq '23.976') -or ($mp4Rate -eq '48.000' -and $mkvRate -eq '24.000')
   if (-not $allowedRatePair) { throw "Unsupported frame-rate pair: MP4 $mp4Rate FPS; MKV $mkvRate FPS. No automatic adjustment will be guessed." }
   $mkvAudio=@($mkvStreams | Where-Object { $_.codec_type -eq 'audio' })
   if ($mkvAudio.Count -eq 0) { throw 'The selected MKV has no audio streams.' }
