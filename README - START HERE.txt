@@ -1,7 +1,7 @@
-LOSSLESS MP4 REMUXER 3.0 - WINDOWS GUI
+LOSSLESS MP4 REMUXER 3.1 - WINDOWS GUI
 ==================================
 
-Start: Double-click "Lossless MP4 Remuxer 3.0.vbs" (no terminal window).
+Start: Double-click "Lossless MP4 Remuxer 3.1.vbs" (no terminal window).
 Alternative: double-click the .bat launcher. Do not run as administrator unless necessary.
 
 REQUIREMENTS (provide executable paths in the GUI):
@@ -53,5 +53,13 @@ Windows Forms launch, 3D/Dolby Vision preservation, TrueHD bitstream
 playback, timing stretch, track selection and sync verification must be
 validated against representative input files before public release.
 
-BRANDING (v3.0)
+BRANDING (v3.1)
 The approved logo appears in the Windows title bar and to the right of the source selection controls. Keep app-icon.png and app-icon.ico alongside the scripts.
+
+New in 3.1: 47.952 FPS MP4 / 23.976 FPS MKV uses no audio/chapter stretch. Five-point automatic sync check estimates a consistent audio delay and applies it to all selected MKV audio tracks. See CHANGES_v3.1.txt.
+
+GUI UPDATES (v3.1 current build)
+- Dark charcoal, bold white Start remux button when enabled.
+- Bold Cancel operation label.
+- About button with title, By ht2tweak, bundled app artwork, Version 3.1 and Close.
+- Main window title simplified; Blu-ray/UHD MKV source label updated.

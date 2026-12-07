@@ -1,29 +1,27 @@
 # Lossless MP4 Remuxer
 
-**Version 3.0 — Windows GUI**
+**Version 3.1 — Windows GUI**
 
-A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **user-selected audio tracks and chapters from an MKV**, without re-encoding the MP4 video. Designed especially for Dolby Vision 3D (MV-HEVC / Profile 20) sources, but the file picker also accepts any MP4 movie.
+A Windows PowerShell/Windows Forms utility for remuxing an existing MP4 with **user-selected audio tracks and chapters from an MKV**, without re-encoding the MP4 video. Designed especially for Dolby Vision 3D (MV-HEVC / Profile 20) sources, but the file picker also accepts other MP4 movies.
 
-> **v3.0 release:** The scripts have been reviewed and packaged, and tested and working in my set-up, but has **not** yet been independently verified. Keep source files and test the output on your actual player before relying on it.
+> **Test release:** The scripts have been reviewed and packaged, but an end-to-end Windows remux has **not** been independently verified. Keep source files and test the output on your actual player before relying on it. The destination MP4 uses TrueHD-in-MP4 when selected, which is nonstandard and player support varies.
 
 ## Features
 
 - GUI file picker for original MP4 and source MKV
 - GUI file picker for `ffmpeg.exe`, `MP4Box.exe` and `mkvmerge.exe`; FFprobe is required alongside FFmpeg
-- Select **any number of MKV audio tracks** to import (TrueHD/ATMOS preselected when detected, but optional)
+- Select **any number of MKV audio tracks** to import (TrueHD/Atmos preselected when detected, but optional)
 - Select which **original MP4 audio and subtitle tracks** to retain; no forced-subtitle auto-retention
 - Import chapters from the MKV and label new chapters sequentially
+- Recognize 47.952 FPS MP4 + 23.976 FPS MKV as a 2× relationship; skip timestamp stretching and perform automatic audio offset analysis
 - Detect 23.976 / 24.000 video frame-rate differences and use MKVToolNix to stretch selected MKV audio **container timestamps** and chapters to MP4 timing
 - Optional waveform-based audio offset analysis; a confidently detected offset is applied to all selected MKV audio tracks
 - No video or selected-audio re-encoding; unsupported codecs are rejected rather than transcoded
+- Dark charcoal Start remux button, bold Cancel operation, About window with app icon and By ht2tweak credit
 - Background analysis/remux processes, activity log, cancellation, elapsed time and approximate ETA
 - Working files are automatically removed following a successful remux and retained if processing fails/cancels
 
-**Timing caveat:** MKVToolNix timestamp stretching does not alter the encoded TrueHD/ATMOS audio sample rate or guarantee that the player will change playback speed. Audio alignment and lip-sync need playback testing, especially when the MP4 and MKV come from different cuts or mixes.
-
-## Screenshot
-
-![Lossless MP4 Remuxer 3.0 GUI](app-screenshot.png)
+**Timing caveat:** MKVToolNix timestamp stretching does not alter the encoded TrueHD audio sample rate or guarantee that the player will change playback speed. Audio alignment and lip-sync need playback testing, especially when the MP4 and MKV come from different cuts or mixes.
 
 ## Requirements
 
@@ -36,9 +34,9 @@ You do not need to install these in fixed folders: use the GUI's **Browse** butt
 
 ## Download and run
 
-1. Open [Releases](https://github.com/htfan8atic/Lossless-MP4-Remuxer/releases) and download **`Lossless_MP4_Remuxer_3.0.zip`** from the v3.0 assets.
+1. Open [Releases](https://github.com/htfan8atic/Lossless-MP4-Remuxer/releases) and download **`Lossless_MP4_Remuxer_3.1.zip`** from the v3.1 assets.
 2. Extract *all* files into the same folder (for example `C:\Tools\LosslessMP4Remuxer\`).
-3. Double-click **`Lossless MP4 Remuxer 3.0.vbs`** for a GUI with no terminal, or use the `.bat` launcher.
+3. Double-click **`Lossless MP4 Remuxer 3.1.vbs`** for a GUI with no terminal, or use the `.bat` launcher.
 4. Browse to your dependencies if needed. Select the MP4 and MKV and click **Analyze sources**.
 5. Select the desired original MP4 tracks and MKV audio tracks, review the plan, and start remuxing.
 6. Inspect the output's selected audio tracks, chapters, and Dolby Vision/3D playback before deleting or moving anything.
@@ -49,8 +47,8 @@ For further details, see `README - START HERE.txt` and `REVIEW_AND_KNOWN_LIMITAT
 
 | File | Function |
 |---|---|
-| `Lossless MP4 Remuxer 3.0.vbs` | No-console launcher |
-| `Lossless MP4 Remuxer 3.0.bat` | Alternate launcher |
+| `Lossless MP4 Remuxer 3.1.vbs` | No-console launcher |
+| `Lossless MP4 Remuxer 3.1.bat` | Alternate launcher |
 | `Lossless MP4 Remuxer 3.0 GUI.ps1` | Windows Forms GUI |
 | `Lossless MP4 Remuxer 3.0 Engine.ps1` | Remux workflow |
 | `Source Analysis Worker.ps1` | Source inspection |

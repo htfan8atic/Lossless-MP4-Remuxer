@@ -1,0 +1,8 @@
+Lossless MP4 Remuxer v3.1 — GUI polish
+
+- Main window title: Lossless MP4 Remuxer 3.1 (removed - GUI).
+- Step 2 source label: Blu-ray/UHD MKV (audio + chapters).
+- Start remux: larger charcoal-gray action with bold white text when enabled and legible disabled styling.
+- Cancel operation: bold label.
+- Added About button and About dialog: Lossless MP4 Remuxer, By ht2tweak, app icon, Version 3.1, Close.
+- Based on the v3.1 FFprobe JSON fix package. Processing scripts retained unchanged.

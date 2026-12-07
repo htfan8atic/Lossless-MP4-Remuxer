@@ -1,0 +1,13 @@
+LOSSLESS MP4 REMUXER 3.1 -- 47.952/23.976 frame-rate support
+
+- Recognizes 48000/1001 as 47.952 FPS in analysis and the engine.
+- When the MP4 reports 47.952 and the MKV 23.976 FPS, skips stretching MKV audio and chapters.
+- Runs the existing five-point decoded-audio comparison using original MP4 audio as reference.
+- When >=3 confident matches show a consistent constant offset (spread <=60 ms), applies the opposite timestamp offset to ALL selected MKV audio tracks, without re-encoding.
+- Checks alignment again after packaging and MP4Box import when a correction was estimated.
+- If alignment is inconclusive, no delay is applied; reports limitations. If drift or misalignment is confirmed after packaging, output is not published.
+- Maintains previous 23.976 and 24.000 FPS workflows.
+
+Important: A reported 2x video rate is not itself proof that media timelines match; compare duration and results of synchronization analysis. TrueHD bitstream audio is not resampled. Playback synchronization, Dolby Vision 3D, and chapters need on-device verification.
+
+This package has not been executed on Windows or tested end-to-end with real MV-HEVC media. Treat as a preview before GitHub release.

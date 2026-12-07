@@ -1,0 +1,9 @@
+Lossless MP4 Remuxer 3.1 - FFprobe JSON parsing fix
+
+- Fixes: Invalid JSON primitive: ffprobe.exe.
+- FFprobe and mkvmerge JSON is now captured from stdout only, using .NET Process.
+- Stderr is captured separately and reported only on error.
+- A 120-second inspection timeout prevents indefinite hangs.
+- No changes to codecs, timing/stretch selection, chapter handling, or actual remux logic.
+
+Windows PowerShell 5.1 and real media end-to-end testing are still required.
